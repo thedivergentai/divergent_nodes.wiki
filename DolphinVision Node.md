@@ -24,12 +24,11 @@ The **DolphinVision** node allows you to generate text descriptions of images us
 
 Experiment with different prompts to influence the style and content of the generated descriptions. You can use prompts to focus on specific objects, ask questions about the image, or guide the model towards a particular narrative.
 
-**Model Loading and Quantization:**
+**Model Loading:**
 
-The `DolphinVisionNode` offers flexibility in how the model is loaded and quantized:
+The `DolphinVisionNode` loads the model in `bf16` mode by default:
 
-*   **`load_model(quantization_type="bf16 (No Quantization, Highest Quality)", cache=False)`**:  This function loads the DolphinVision 7b model.
-    *   `quantization_type`:  Allows you to specify the quantization method. Currently, "bf16 (No Quantization, Highest Quality)" is the default and recommended option. Other quantization options may be added in the future.
+*   **`load_model(cache=False)`**:  This function loads the DolphinVision 7b model in `bf16` mode.
     *   `cache`: Determines whether to use a cached version of the model (if available).
 *   **`generate_answer(image, prompt, **kwargs)`:** This function takes the image and prompt as input and generates the text description using the loaded model.
 *   **`IS_CHANGED(image, prompt, **kwargs)`:** This internal function helps optimize performance by checking if inputs have changed, potentially avoiding redundant computations.

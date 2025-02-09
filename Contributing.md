@@ -25,5 +25,4 @@ We welcome contributions from the community! If you have ideas for new nodes, im
 Here are some areas where we plan to focus future development:
 
 *   **Additional Nodes:** We plan to add more custom nodes to expand the functionality of Divergent Nodes.
-*   **Improved Quantization Options:** Explore and implement additional quantization methods for the DolphinVision node.
 *   **User Interface Enhancements:** Improve the user interface of the nodes within ComfyUI.
