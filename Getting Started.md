@@ -38,16 +38,7 @@ This node counts the number of CLIP tokens in a given text string.
 2.  Connect a text source (e.g., a text input node) to the `text` input.
 3.  The node will output the `token_count` (an integer).
 
-### 🐬 DolphinVision Node
-
-This node generates text descriptions of images using the DolphinVision 7b model.
-
-1.  Add the "DolphinVision" node to your workflow.
-2.  Connect an image source (e.g., a "Load Image" node) to the `image` input.
-3.  Connect a text prompt to the `prompt` input.
-4.  The node will output a `text` description of the image.
-
 ## Core Concepts
 
 *   **CLIP Token Counting:** CLIP (Contrastive Language-Image Pre-training) models use a tokenizer to convert text into numerical tokens. Understanding token counts is important when working with text prompts, as CLIP models have a limited context window (typically 77 tokens).
-*   **Multimodal Generation:** This refers to the process of generating text from multiple input modalities, such as images and text prompts. The DolphinVision node performs multimodal generation by combining information from the input image and prompt to create a descriptive text.
+*   **Multimodal Generation:** This refers to the process of generating text from multiple input modalities, such as images and text prompts.
