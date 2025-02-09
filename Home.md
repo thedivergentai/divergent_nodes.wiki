@@ -4,18 +4,23 @@ Welcome to the wiki for Divergent Nodes, a collection of custom nodes designed t
 
 ## Navigation
 
-*   [Contributing](Contributing)
-    *   Guidelines and suggestions for contributing to the project.
-*   [Examples](Examples)
-    *   Examples of using Divergent Nodes in ComfyUI workflows.
-*   [Getting Started](Getting%20Started)
-    *   Instructions on installing and starting with Divergent Nodes.
-*   [Nodes](Nodes)
-    *   Detailed documentation for each of the Divergent Nodes.
-*   [Troubleshooting/FAQ](Troubleshooting)
-    *   Solutions for common issues and frequently asked questions.
-*   [Utilities (Advanced)](Utilities)
-    *   Documentation for utility scripts, intended for advanced users.
+### [Contributing](Contributing)
+Guidelines and suggestions for contributing to the project.
+
+### [Examples](Examples)
+Examples of using Divergent Nodes in ComfyUI workflows.
+
+### [Getting Started](Getting%20Started)
+Instructions on installing and starting with Divergent Nodes.
+
+### [Nodes](Nodes)
+Detailed documentation for each of the Divergent Nodes.
+
+### [Troubleshooting/FAQ](Troubleshooting)
+Solutions for common issues and frequently asked questions.
+
+### [Utilities (Advanced)](Utilities)
+Documentation for utility scripts, intended for advanced users.
 
 ## About Divergent Nodes
 
