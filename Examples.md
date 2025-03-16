@@ -2,7 +2,7 @@
 
 This page provides examples of how to use Divergent Nodes in your ComfyUI workflows.
 
-## Example 1: Counting Tokens in a Prompt
+## Divergent CLIP Token Counter Example
 
 This example demonstrates how to use the **Divergent CLIP Token Counter** node to count the tokens in a text prompt.
 
@@ -15,3 +15,17 @@ This example demonstrates how to use the **Divergent CLIP Token Counter** node t
 5.  Connect the `token_count` output of the `Divergent CLIP Token Counter` node to the input of the `Preview Text` node.
 
 When you run the workflow, the `Preview Text` node will display the number of CLIP tokens in your prompt.
+
+## UTF8 Encoder Example
+
+This example demonstrates how to use the **UTF8 Encoder** node to ensure text is encoded in UTF-8 format.
+
+**Workflow:**
+
+1. Add a `Text Input` node and enter your text (e.g., "This is a test string").
+2. Add a `UTF8 Encoder` node.
+3. Connect the output of the `Text Input` node to the `text` input of the `UTF8 Encoder` node.
+4. Add a `Preview Text` node (or any other node that can display text).
+5. Connect the `text` output of the `UTF8 Encoder` node to the input of the `Preview Text` node.
+
+When you run the workflow, the `Preview Text` node will display the UTF-8 encoded text.

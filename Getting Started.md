@@ -38,6 +38,14 @@ This node counts the number of CLIP tokens in a given text string.
 2.  Connect a text source (e.g., a text input node) to the `text` input.
 3.  The node will output the `token_count` (an integer).
 
+### UTF8 Encoder
+
+This node ensures text is encoded in UTF-8 format.
+
+1. Add the "UTF8 Encoder" node to your workflow.
+2. Connect a text source (e.g., a text input node) to the `text` input.
+3. The node will output the `text` (a string) in UTF-8 format.
+
 ## Core Concepts
 
 *   **CLIP Token Counting:** CLIP (Contrastive Language-Image Pre-training) models use a tokenizer to convert text into numerical tokens. Understanding token counts is important when working with text prompts, as CLIP models have a limited context window (typically 77 tokens).
