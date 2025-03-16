@@ -6,6 +6,14 @@ This page provides examples of how to use Divergent Nodes in your ComfyUI workfl
 
 This example demonstrates how to use the **Divergent CLIP Token Counter** node to count the tokens in a text prompt.
 
+**Inputs:**
+
+*   `text` (STRING, Multiline): The text to count tokens from.
+
+**Outputs:**
+
+*   `token_count` (INT): The number of CLIP tokens in the text.
+
 **Workflow:**
 
 1.  Add a `Text Input` node and enter your prompt (e.g., "A photo of a cat sitting on a mat").
@@ -19,6 +27,14 @@ When you run the workflow, the `Preview Text` node will display the number of CL
 ## UTF8 Encoder Example
 
 This example demonstrates how to use the **UTF8 Encoder** node to ensure text is encoded in UTF-8 format.
+
+**Inputs:**
+
+*   `text` (STRING): The text to encode in UTF-8.
+
+**Outputs:**
+
+*   `text` (STRING): The UTF-8 encoded text.
 
 **Workflow:**
 
