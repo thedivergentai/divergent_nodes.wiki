@@ -29,3 +29,19 @@ This section provides detailed documentation for each of the Divergent Nodes.
 *   `text` (STRING): The UTF-8 encoded text.
 
 **Key Features:** Handles potential decoding issues, ensures consistent text encoding.
+
+## Data Store
+
+**Description:** Stores any input data locally within a specified directory, using a memory stack system.
+
+**Inputs:**
+
+*   `data` (*): Any type of data to be stored.
+*   `directory` (STRING): The directory to store the data in. Defaults to "store" in the repository root.
+*   `memory_stack_size` (INT): The number of memory stacks to use. Minimum is 1.
+
+**Outputs:**
+
+*   None
+
+**Key Features:** Stores any data type, uses a memory stack system, and saves data to text files.
