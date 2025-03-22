@@ -45,3 +45,21 @@ This section provides detailed documentation for each of the Divergent Nodes.
 *   None
 
 **Key Features:** Stores any data type, uses a memory stack system, and saves data to text files.
+
+## Gemma Multimodal Ollama
+
+**Description:** Integrates the Gemma model via Ollama for multimodal tasks, allowing you to process images and prompts.
+
+**Inputs:**
+
+*   `ollama_base_url` (STRING): Base URL of the Ollama server (default: http://localhost:11434).
+*   `model_name` (STRING): Name of the Gemma model in Ollama (default: gemma-3-27b-it-abliterated-IQ2_S.gguf).
+*   `mmproj_file_url` (STRING): URL for the mmproj file (default: https://huggingface.co/bartowski/mlabonne_gemma-3-27b-it-abliterated-GGUF/blob/main/mmproj-mlabonne_gemma-3-27b-it-abliterated-f32.gguf).
+*   `image` (IMAGE): ComfyUI Image object.
+*   `prompt` (STRING): Text prompt.
+
+**Outputs:**
+
+*   `response` (STRING): The generated text response from Gemma.
+
+**Key Features:** Multimodal processing with Gemma and Ollama, image and text input, easy integration.

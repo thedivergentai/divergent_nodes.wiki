@@ -14,7 +14,7 @@ Welcome to the wiki for Divergent Nodes, a collection of custom nodes designed t
 *   Instructions on installing and starting with Divergent Nodes.
 
 **[Nodes](Nodes)**
-*   Detailed documentation for each of the Divergent Nodes.
+*   Detailed documentation for each of the Divergent Nodes, including the new Gemma Multimodal Ollama node.
 
 **[Troubleshooting/FAQ](Troubleshooting)**
 *   Solutions for common issues and frequently asked questions.
