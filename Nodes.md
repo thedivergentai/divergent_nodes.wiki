@@ -2,6 +2,10 @@
 
 This section provides detailed documentation for each of the Divergent Nodes.
 
+## Logging Key
+
+For a detailed explanation of the enhanced logging features, including color codes and emojis, please refer to the [Logging Key](Logging.md) page.
+
 ## CLIP Token Counter
 
 **Description:** Accurately count CLIP tokens in a text string. Essential for workflows with token limits.
@@ -37,14 +41,11 @@ This section provides detailed documentation for each of the Divergent Nodes.
     *   `0`: Disables thinking (equivalent to `extended_thinking: False`).
     *   `>0`: Sets a specific token budget for thoughts.
     *   **Important:** If `extended_thinking` is `True` and `thinking_token_budget` is `>0`, the node will automatically reduce the `max_output_tokens` provided to the API by this budget. This ensures the generated response adheres to the remaining token limit, effectively reserving tokens for thoughts. For example, if `max_output_tokens` is 2048 and `thinking_token_budget` is 500, the effective `max_output_tokens` for the *response* will be 1548.
-*   `cached_context` (STRING, default: `""`): Optional: The text context to cache. If provided, this context will be cached and reused for subsequent requests. The cache name is automatically generated from a hash of the context.
+*   `output_thoughts` (BOOLEAN, default: `False`): If `True`, the model's internal thought process will be included in the output text. Otherwise, thoughts are suppressed from the output.
 
 **Outputs:**
 
 *   `text` (STRING): The generated text response from the Gemini API, or an error/status message.
-*   `prompt_tokens` (INT): The number of tokens in the input prompt.
-*   `response_tokens` (INT): The number of tokens in the generated response.
-*   `thoughts_tokens` (INT): The number of tokens used by the model for internal reasoning (if `extended_thinking` is enabled and supported).
 
 **Category:** `Divergent AI 👽/Gemini`
 
