@@ -18,7 +18,7 @@ This page addresses common issues and frequently asked questions about Divergent
 *   **Check Python Environment:** Ensure you are using the correct Python environment where the required packages (listed in `requirements.txt`) are installed.
 * **Reinstall Dependencies:** Try reinstalling the dependencies using `pip install -r requirements.txt`.
 
-**5.  Unexpected Node Behavior:**
+**4.  Unexpected Node Behavior:**
 
 * **Check Node Inputs:** Ensure you have connected the correct inputs to the node and that the input values are of the expected type.
 * **Consult Node Documentation:** Refer to the [Nodes](Nodes) section of this wiki for detailed information about each node's inputs, outputs, and behavior.

@@ -22,7 +22,22 @@ This guide will help you install and start using Divergent Nodes in your ComfyUI
     pip install -r requirements.txt
     ```
 
-3.  **Restart ComfyUI:**
+3.  **Set up API Key (for Gemini Node):**
+    *   **Recommended:** Create or update `config.json` in the `divergent_nodes` directory (this directory) with your Google AI Studio API key:
+        ```json
+        {
+          "GOOGLE_API_KEY": "YOUR_API_KEY_HERE"
+        }
+        ```
+    *   **Alternatively (less preferred):** Create a file named `.env` in the `divergent_nodes` directory (this directory).
+    *   Add your Google AI Studio API key to the `.env` file in the following format:
+        ```
+        GOOGLE_API_KEY=YOUR_API_KEY_HERE
+        ```
+    *   Refer to the `example_config.json` or `.env.example` file for guidance.
+    *   The `config.json` and `.env` files are included in `.gitignore` and will not be tracked by Git.
+
+4.  **Restart ComfyUI:**
 
     To ensure ComfyUI recognizes and loads the newly installed Divergent Nodes, restart the ComfyUI application.
 
@@ -34,17 +49,9 @@ This section provides basic examples of how to use each node. For more detailed 
 
 This node counts the number of CLIP tokens in a given text string.
 
-1.  Add the "Divergent CLIP Token Counter" node to your workflow.
+1.  Add the "CLIP Token Counter" node to your workflow.
 2.  Connect a text source (e.g., a text input node) to the `text` input.
 3.  The node will output the `token_count` (an integer).
-
-### UTF8 Encoder
-
-This node ensures text is encoded in UTF-8 format.
-
-1. Add the "UTF8 Encoder" node to your workflow.
-2. Connect a text source (e.g., a text input node) to the `text` input.
-3. The node will output the `text` (a string) in UTF-8 format.
 
 ## Core Concepts
 

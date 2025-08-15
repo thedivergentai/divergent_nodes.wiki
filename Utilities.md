@@ -1,37 +1,23 @@
 # Utilities (Advanced)
 
-This section documents the utility scripts provided in the `utils` directory. These utilities are primarily intended for advanced users and developers.
+This section documents the utility scripts provided in the `source/shared_utils/` directory. These utilities are primarily intended for advanced users and developers.
 
-## `download_manager.py`
+## `config_manager.py`
 
-This module provides functions for downloading files and cloning repositories.
+This module provides functions for loading and managing configuration settings, typically from a `config.json` file.
 
-### `download_file(url, save_path)`
+## `console_io.py`
 
-Downloads a file from a given URL.
+This module provides utility functions for console input/output operations, including logging.
 
-**Arguments:**
+## `image_conversion.py`
 
-*   `url` (str): The URL of the file to download.
-*   `save_path` (str): The local path to save the downloaded file.
+This module provides utility functions for converting image formats, such as between PyTorch tensors and PIL Images.
 
-**Features:**
+## `logging_utils.py`
 
-*   Progress bar display.
-*   Chunked downloading for large files.
-*   Resume support for interrupted downloads.
+This module provides utility functions for configuring and managing logging within the project.
 
-### `clone_repository(repo_url, save_path)`
+## `text_encoding_utils.py`
 
-Clones a repository from a given URL (supports GitHub and Hugging Face).
-
-**Arguments:**
-
-*   `repo_url` (str): The URL of the repository to clone.
-*   `save_path` (str): The local path to clone the repository to.
-
-**Features:**
-
-*   Supports both GitHub and Hugging Face repositories.
-*   Progress bar display for GitHub repositories.
-*  Handles cloning using `git` for GitHub and `snapshot_download` for Hugging Face.
+This module provides utility functions for handling text encoding, such as ensuring UTF-8 compatibility.

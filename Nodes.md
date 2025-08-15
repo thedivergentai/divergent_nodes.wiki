@@ -2,64 +2,124 @@
 
 This section provides detailed documentation for each of the Divergent Nodes.
 
-## Divergent CLIP Token Counter
+## CLIP Token Counter
 
 **Description:** Accurately count CLIP tokens in a text string. Essential for workflows with token limits.
 
 **Inputs:**
 
 *   `text` (STRING, Multiline): The text to count tokens from.
+*   `tokenizer_name` (COMBO): The name of the Hugging Face CLIP tokenizer model to use (e.g., `openai/clip-vit-base-patch32`, `stabilityai/stable-diffusion-clip-vit-large-patch14`).
 
 **Outputs:**
 
 *   `token_count` (INT): The number of CLIP tokens in the text.
 
-**Key Features:** Zero token handling, robust text processing, CLIP standard compliance.
+**Category:** `Divergent AI 👽/Text Utils`
 
-## UTF8 Encoder
+## Divergent Gemini Node
 
-**Description:** Ensures text is encoded in UTF-8 format to prevent workflow errors caused by incorrect character encoding.
+**Description:** Connects to the Google Gemini API to generate text based on a prompt and optional image input.
 
 **Inputs:**
 
-*   `text` (STRING): The text to encode in UTF-8.
+*   `model` (COMBO): Select the Gemini model to use (list dynamically fetched if API key is valid).
+*   `prompt` (STRING): The text prompt for generation.
+*   `image_optional` (IMAGE): Optional image input for multimodal models (e.g., gemini-pro-vision, gemini-1.5-*).
+*   `temperature` (FLOAT): Controls randomness. Higher values (e.g., 1.0) are more creative, lower values (e.g., 0.2) are more deterministic. (0.0-2.0)
+*   `top_p` (FLOAT): Nucleus sampling probability threshold (e.g., 0.95). 1.0 disables. (0.0-1.0)
+*   `top_k` (INT): Top-K sampling threshold (consider probability of token). (>= 1)
+*   `max_output_tokens` (INT): Maximum number of tokens to generate in the response. (>= 1)
+*   `safety_harassment` / `safety_hate_speech` / `safety_sexually_explicit` / `safety_dangerous_content` (COMBO): Safety thresholds for different safety categories.
+*   `extended_thinking` (BOOLEAN): If true, the model may use extended thinking (internal reasoning) if supported.
+*   `thinking_token_budget` (INT): Token budget for model's thinking process. -1 for automatic, 0 to disable.
 
 **Outputs:**
 
-*   `text` (STRING): The UTF-8 encoded text.
+*   `text` (STRING): The generated text response from the Gemini API, or an error/status message.
 
-**Key Features:** Handles potential decoding issues, ensures consistent text encoding.
+**Category:** `Divergent AI 👽/Gemini`
 
-## Data Store
+## KoboldCpp API Connector (Basic)
 
-**Description:** Stores any input data locally within a specified directory, using a memory stack system.
-
-**Inputs:**
-
-*   `data` (*): Any type of data to be stored.
-*   `directory` (STRING): The directory to store the data in. Defaults to "store" in the repository root.
-*   `memory_stack_size` (INT): The number of memory stacks to use. Minimum is 1.
-
-**Outputs:**
-
-*   None
-
-**Key Features:** Stores any data type, uses a memory stack system, and saves data to text files.
-
-## Gemma Multimodal Ollama
-
-**Description:** Integrates the Gemma model via Ollama for multimodal tasks, allowing you to process images and prompts.
+**Description:** Connects to an **already running** KoboldCpp instance via its API for text generation. Does **not** launch or manage the process.
 
 **Inputs:**
 
-*   `ollama_base_url` (STRING): Base URL of the Ollama server (default: http://localhost:11434).
-*   `model_name` (STRING): Name of the Gemma model in Ollama (default: gemma-3-27b-it-abliterated-IQ2_S.gguf).
-*   `mmproj_file_url` (STRING): URL for the mmproj file (default: https://huggingface.co/bartowski/mlabonne_gemma-3-27b-it-abliterated-GGUF/blob/main/mmproj-mlabonne_gemma-3-27b-it-abliterated-f32.gguf).
-*   `image` (IMAGE): ComfyUI Image object.
+*   `api_url` (STRING): Base URL of the running KoboldCpp API (e.g., `http://localhost:5001`).
 *   `prompt` (STRING): Text prompt.
+*   `max_length` / `temperature` / `top_p` / `top_k` / `rep_pen`: Generation parameters.
+*   `image_optional` (IMAGE): Optional image input (requires compatible model/mmproj loaded on the running instance).
+*   `stop_sequence` (STRING): Optional comma/newline separated stop sequences.
 
 **Outputs:**
 
-*   `response` (STRING): The generated text response from Gemma.
+*   `text` (STRING): Generated text or error message.
 
-**Key Features:** Multimodal processing with Gemma and Ollama, image and text input, easy integration.
+**Category:** `Divergent AI 👽/KoboldCpp`
+
+## LoRA Strength XY Plot
+
+**Description:** Generates an image grid comparing different LoRAs (X-axis) against varying model strengths (Y-axis).
+
+**Inputs:**
+
+*   `checkpoint_name` (COMBO): Base model checkpoint.
+*   `lora_folder_path` (STRING): Path to folder containing LoRA files.
+*   `positive` / `negative` (CONDITIONING): Text conditioning.
+*   `latent_image` (LATENT): Initial latent image.
+*   `seed` / `steps` / `cfg` / `sampler_name` / `scheduler`: Sampling parameters.
+*   `x_lora_steps` (INT): Number of LoRAs for X-axis (0=all).
+*   `y_strength_steps` (INT): Number of strength steps for Y-axis.
+*   `max_strength` (FLOAT): Maximum LoRA strength for Y-axis.
+*   `opt_clip` / `opt_vae` (CLIP/VAE): Optional CLIP/VAE overrides.
+*   `save_individual_images` (BOOLEAN): Save each grid cell image.
+*   `output_folder_name` (STRING): Subfolder name for saved images.
+*   `row_gap` / `col_gap` (INT): Gaps in the final grid.
+*   `draw_labels` (BOOLEAN): Draw labels on the grid.
+*   `x_axis_label` / `y_axis_label` (STRING): Optional overall axis labels.
+
+**Outputs:**
+
+*   `xy_plot_image` (IMAGE): The final generated XY plot grid image.
+
+**Category:** `Divergent AI 👽/XY Plots`
+
+## MusiQ Image Scorer
+
+**Description:** Scores images based on aesthetic and technical quality using Google's MusiQ models. It allows you to select which type of scoring to perform (aesthetic, technical, or both) and which specific technical model to use.
+
+**Inputs:**
+
+*   `image` (IMAGE): The image to be scored.
+*   `aesthetic_model` (COMBO): The aesthetic model to use (currently only `AVA`).
+*   `technical_model` (COMBO): The technical model to use (`KonIQ-10k`, `SPAQ`, `PaQ-2-PiQ`).
+*   `score_aesthetic` (BOOLEAN): Enable/disable aesthetic scoring.
+*   `score_technical` (BOOLEAN): Enable/disable technical scoring.
+
+**Outputs:**
+
+*   `AESTHETIC_SCORE` (FLOAT): The aesthetic quality score (0.0 if disabled or error).
+*   `TECHNICAL_SCORE` (FLOAT): The technical quality score (0.0 if disabled or error).
+*   `ERROR_MESSAGE` (STRING): Any error or warning messages during scoring.
+
+**Category:** `Divergent AI 👽/MusiQ`
+
+## Save Image Enhanced (DN)
+
+**Description:** Saves the input images to a specified directory with optional caption and filename counter. Provides enhanced options compared to the standard Save Image node, including custom output folder and flexible filename prefixing.
+
+**Inputs:**
+
+*   `images` (IMAGE): The images to save.
+*   `filename_prefix` (STRING, default: `"ComfyUI_DN_%date:yyyy-MM-dd%"`): The prefix for the file to save. This may include formatting information such as `%date:yyyy-MM-dd%` or `%Empty Latent Image.width%` to include values from nodes. Supports `%batch_num%`.
+*   `output_folder` (STRING, default: `"output"`): The folder to save the images to. Can be relative to ComfyUI's output or an absolute path.
+*   `add_counter_suffix` (BOOLEAN, default: `True`): If `True`, adds an incrementing numerical suffix (`_00001_`) to the filename to prevent overwriting.
+*   `caption_file_extension` (STRING, default: `".txt"`): The extension for the caption file. (Optional)
+*   `caption` (STRING): String to save as a caption file. (Optional, Force Input)
+
+**Outputs:**
+
+*   `last_filename_saved` (STRING): The full path of the last image file saved.
+
+**Category:** `Divergent AI 👽/Image`
