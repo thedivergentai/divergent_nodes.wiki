@@ -1,6 +1,6 @@
 # Logging Key for Divergent Nodes
 
-Divergent Nodes provides enhanced logging in your ComfyUI console and toast notifications to make the development and usage experience more informative and enjoyable. This key explains the different visual cues you might encounter.
+Divergent Nodes provides enhanced logging in your ComfyUI console to make the development and usage experience more informative and enjoyable. This key explains the different visual cues you might encounter.
 
 ## Log Message Structure
 
@@ -46,7 +46,3 @@ In your ComfyUI console (terminal), log messages will be colored and include spe
     *   **Color:** Bold Bright Magenta
     *   **Purpose:** Reserved for significant achievements or major completion events, such as successful image generation, model downloads, or complex process completion. This is designed to be highly visible and celebratory.
     *   **Example:** `[👽 MyNode] 🎉✨ SUCCESS: Image generation complete! Output saved to 'output/my_image.png'.`
-
-## Toast Notifications (ComfyUI Frontend)
-
-When using the ComfyUI graphical interface, you may also see toast notifications appear. These notifications will include the `[👽 NodeName]` prefix and the relevant emoji in their summary. The toast system itself will apply its default styling (e.g., different background colors or icons) based on the `severity` (info, warn, error, success).

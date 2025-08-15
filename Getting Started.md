@@ -40,20 +40,3 @@ This guide will help you install and start using Divergent Nodes in your ComfyUI
 4.  **Restart ComfyUI:**
 
     To ensure ComfyUI recognizes and loads the newly installed Divergent Nodes, restart the ComfyUI application.
-
-## Basic Usage
-
-This section provides basic examples of how to use each node. For more detailed information and advanced usage, refer to the [Nodes](Nodes) page.
-
-### Divergent CLIP Token Counter
-
-This node counts the number of CLIP tokens in a given text string.
-
-1.  Add the "CLIP Token Counter" node to your workflow.
-2.  Connect a text source (e.g., a text input node) to the `text` input.
-3.  The node will output the `token_count` (an integer).
-
-## Core Concepts
-
-*   **CLIP Token Counting:** CLIP (Contrastive Language-Image Pre-training) models use a tokenizer to convert text into numerical tokens. Understanding token counts is important when working with text prompts, as CLIP models have a limited context window (typically 77 tokens).
-*   **Multimodal Generation:** This refers to the process of generating text from multiple input modalities, such as images and text prompts.
