@@ -55,8 +55,8 @@ This page addresses common issues and frequently asked questions about Divergent
 
 ### Gemini Node: `MAX_TOKENS` Error or Truncated Output
 
-*   **`max_output_tokens` vs. `thinking_token_budget`:** Remember that `max_output_tokens` is a *total* limit for both the generated response and the model's internal thoughts (if `extended_thinking` is enabled and `thinking_token_budget` is `-1`). If `thinking_token_budget` is set to a positive value, `max_output_tokens` is automatically reduced by that amount for the actual response.
-*   **Adjust Parameters:** Increase `max_output_tokens` or reduce `thinking_token_budget` (or set it to `0` to disable thinking) to allocate more tokens for the generated text.
+*   **`max_output_tokens` vs. `thinking_token_budget`:** If `extended_thinking` is `True` and `thinking_token_budget` is set to a positive value, the `max_output_tokens` parameter applies *only* to the generated response, as the thinking tokens are budgeted separately. However, if `thinking_token_budget` is `-1` (automatic), then `max_output_tokens` is a total limit for *both* the generated response and thoughts.
+*   **Adjust Parameters:** If you encounter `MAX_TOKENS` errors, consider increasing `max_output_tokens` for the response, or if `thinking_token_budget` is `-1`, try setting it to a specific positive value to reserve tokens for thoughts, or `0` to disable thinking.
 *   **Simplify Prompt:** A very long or complex prompt might consume a significant portion of the token budget for internal processing. Try simplifying your prompt.
 
 ### MusiQ Node: Model Download Issues or TensorFlow Warnings
