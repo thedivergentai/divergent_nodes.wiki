@@ -10,9 +10,9 @@ For a detailed explanation of the enhanced logging features, including color cod
 
 ## 🤖 CLIP Token Counter
 
-**Description:** Accurately counts CLIP tokens in a given text string using a specified Hugging Face tokenizer. Essential for workflows with token limits and for precise prompt engineering.
-
-**Category:** `Divergent AI 👽/Text Utils`
+| | |
+|---|---|
+| ![CLIP Token Counter Node](assets/node_CLIP_Token_Counter.png) | **Description:** Accurately counts CLIP tokens in a given text string using a specified Hugging Face tokenizer. Essential for workflows with token limits and for precise prompt engineering. <br><br> **Category:** `Divergent AI 👽/Text Utils` |
 
 ### Inputs:
 *   `text` (STRING, Multiline): The text string for which to count tokens.
@@ -28,9 +28,9 @@ Provide a text string and select a CLIP tokenizer. The node will output the tota
 
 ## ♊ Divergent Gemini Node
 
-**Description:** Connects to the Google Gemini API to generate text based on a prompt and optional image input. This node requires a `GOOGLE_API_KEY` to be set in your `config.json` or `.env` file.
-
-**Category:** `Divergent AI 👽/Gemini`
+| | |
+|---|---|
+| ![Divergent Gemini Node](assets/node_Divergent_Gemini_Node.png) | **Description:** Connects to the Google Gemini API to generate text based on a prompt and optional image input. This node requires a `GOOGLE_API_KEY` to be set in your `config.json` or `.env` file. <br><br> **Category:** `Divergent AI 👽/Gemini` |
 
 ### Inputs:
 *   `model` (COMBO): Select the Gemini model to use (e.g., `gemini-pro`, `gemini-pro-vision`, `gemini-1.5-flash-latest`). The list is dynamically fetched if your API key is valid.
@@ -59,9 +59,9 @@ Connect a text prompt and optionally an image. Select the desired Gemini model a
 
 ## 💻 KoboldCpp API Connector (Basic)
 
-**Description:** Connects to an **already running** KoboldCpp instance via its API for text generation. This node does **not** launch or manage the KoboldCpp process itself.
-
-**Category:** `Divergent AI 👽/KoboldCpp`
+| | |
+|---|---|
+| ![KoboldCpp API Connector Node](assets/node_KoboldCpp_API_Conector.png) | **Description:** Connects to an **already running** KoboldCpp instance via its API for text generation. This node does **not** launch or manage the KoboldCpp process itself. <br><br> **Category:** `Divergent AI 👽/KoboldCpp` |
 
 ### Inputs:
 *   `api_url` (STRING, default: `http://127.0.0.1:5001`): The base URL of the running KoboldCpp API.
@@ -84,9 +84,9 @@ Ensure your KoboldCpp instance is running and accessible at the specified `api_u
 
 ## 📊 LoRA Strength XY Plot
 
-**Description:** Generates an image grid comparing different LoRA models (X-axis) against varying LoRA strengths (Y-axis). It uses provided Model, CLIP, and VAE inputs to generate images for each combination, then assembles them into a single grid.
-
-**Category:** `Divergent AI 👽/XY Plots`
+| | |
+|---|---|
+| ![LoRA Strength XY Plot Node](assets/node_XY_Plot_Lora_Strength.png) | **Description:** Generates an image grid comparing different LoRA models (X-axis) against varying LoRA strengths (Y-axis). It uses provided Model, CLIP, and VAE inputs to generate images for each combination, then assembles them into a single grid. <br><br> **Category:** `Divergent AI 👽/XY Plots` |
 
 ### Inputs:
 *   `model` (MODEL): The input base model.
@@ -124,9 +124,9 @@ Connect your base `MODEL`, `CLIP`, `VAE`, `positive` and `negative` conditioning
 
 ## 🎶 MusiQ Image Scorer
 
-**Description:** Scores images based on aesthetic and technical quality using Google's MusiQ models. It allows you to select which type of scoring to perform (aesthetic, technical, or both) and which specific technical model to use.
-
-**Category:** `Divergent AI 👽/MusiQ`
+| | |
+|---|---|
+| ![MusiQ Image Scorer Node](assets/node_MusiQ_Image_Scorer.png) | **Description:** Scores images based on aesthetic and technical quality using Google's MusiQ models. It allows you to select which type of scoring to perform (aesthetic, technical, or both) and which specific technical model to use. <br><br> **Category:** `Divergent AI 👽/MusiQ` |
 
 ### Inputs:
 *   `image` (IMAGE): The image to be scored.
@@ -148,9 +148,9 @@ Connect an image to the `image` input. You can choose to score aesthetic, techni
 
 ## 💾 Save Image Enhanced (DN)
 
-**Description:** Saves the input images to a specified directory with enhanced options compared to the standard Save Image node. This includes custom filename prefixes, optional caption saving, and an incrementing counter suffix.
-
-**Category:** `Divergent AI 👽/Image`
+| | |
+|---|---|
+| ![Save Image Enhanced (DN) Node](assets/node_Save_Image_Enhanced_DN.png) | **Description:** Saves the input images to a specified directory with enhanced options compared to the standard Save Image node. This includes custom filename prefixes, optional caption saving, and an incrementing counter suffix. <br><br> **Category:** `Divergent AI 👽/Image` |
 
 ### Inputs:
 *   `images` (IMAGE): The images to save.
